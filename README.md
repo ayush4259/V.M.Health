@@ -29,7 +29,7 @@ The following screenshots show the current published interface for version 1.0.
 
 **Landing page**
 
-![V.M.Health v1.0 landing page](Shots/version1.0/Landing%20page%20preview%20v1.0.png)
+![V.M.Health v1.0 Landing Page Preview](Shots/version1.0/Landing%20page%20preview%20v1.0.png)
 
 ### Screenshot version history
 
