@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pop It Game</title>
+
+  <style>
+    /* General Styles */
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(90deg, #ff7b7b, #ffb07b, #7bff7b, #7bb5ff, #b27bff);
+      background-size: 400% 400%;
+      animation: gradientAnimation 19s ease infinite;
+    }
+
+    /* Breathing Gradient Animation */
+    @keyframes gradientAnimation {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Header Section (Timer + Score + Reset Button) */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: 100px 5px;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+
+    .timer {
+      font-size: 24px;
+      color: white;
+    }
+
+    .score-container {
+      text-align: center;
+      left: 80px;
+      top: 70px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 45px;
+      color: rgb(255, 251, 251);
+      margin-top: 55px;
+      margin-left: 600px;
+      font-family: 'Dancing Script', 'Brush Script MT', cursive;
+    }
+
+    #score {
+      font-size: 25px;
+      padding: 1px 2px;
+      background-color: rgba(107, 109, 109, 0.247);
+      color: rgba(0, 0, 0, 0.993);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      color: white;
+      margin-top: 30px;
+      margin-left: 600px;
+    }
+
+    #resetButton {
+      padding: 1px 4px;
+      left: 20px;
+      top: 85px;
+      font-size: 18px;
+      background-color: rgba(253, 255, 255, 0.715);
+      color: rgba(0, 0, 0, 0.993);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 85px;
+      margin-right: 450px;
+    }
+
+    #resetButton:hover {
+      background-color: rgba(94, 255, 118, 0.904);
+    }
+
+    /* Pop It Container (3x9 Grid) */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(9, auto); /* 9 columns */
+      grid-template-rows: repeat(3, auto);   /* 3 rows */
+      gap: 15px;
+      position: relative;
+      margin-top: 100px; /* So the header is visible */
+    }
+
+    /* Pop It Bubble */
+    .popit {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: rgb(255, 255, 255);
+      box-shadow: inset -4px -4px rgba(45, 45, 45, 0.349);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    /* Popped Bubble */
+    .popit.popped {
+      background-color: rgba(107, 107, 107, 0.277);
+    }
+
+    /* Balloon Burst Effect */
+    .burst {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgb(255, 219, 16) 0%, rgba(255, 0, 0, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: burstAnim 0.8s ease-out forwards;
+    }
+
+    @keyframes burstAnim {
+      from {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      to {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Score and Timer Section -->
+  <div class="header">
+    <div class="score-container">
+      <h1>Pop It Game..</h1>
+      <div id="score">Score: 0</div>
+    </div>
+    <button id="resetButton">Reset</button>
+  </div>
+
+  <!-- Pop It Grid -->
+  <div class="container">
+    <!-- 27 Pop It Bubbles (3 rows x 9 columns) -->
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+    <div class="popit"></div>
+  </div>
+
+  <audio id="pop-sound" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+  <script>
+    // Timer and Game Logic
+    let timeLeft = 60; // 1 minute timer
+    let score = 0;
+    const totalBubbles = 27; // 3x9 grid = 27 bubbles
+    let gameFinished = false;
+
+    const timerElement = document.getElementById('timer');
+    const scoreElement = document.getElementById('score');
+
+    // Function to update the timer
+    function updateTimer() {
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        alert('Time is up! You lost!');
+        gameFinished = true;
+        return;
+      }
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerElement.innerText = `${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+      timeLeft--;
+    }
+
+    // Start the countdown timer
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    // Function to handle click on pop-it bubble
+    document.querySelectorAll('.popit').forEach(bubble => {
+      bubble.addEventListener('click', function() {
+        if (gameFinished) return; // Stop clicks if the game is finished
+
+        // Check if the bubble has already been popped
+        if (this.classList.contains('popped')) return;
+
+        // Add popped class to change color
+        this.classList.add('popped');
+
+        // Play sound
+        const sound = document.getElementById('pop-sound');
+        sound.play();
+
+        // Create a balloon burst effect
+        const burst = document.createElement('div');
+        burst.classList.add('burst');
+        this.appendChild(burst);
+
+        // Update the score
+        score++;
+        scoreElement.innerText = `Score: ${score}`;
+
+        // Check if the game is won
+        if (score === totalBubbles) {
+          clearInterval(timerInterval);
+          alert('You won!');
+          gameFinished = true;
+        }
+
+        // Remove the burst effect after animation completes
+        setTimeout(() => {
+          burst.remove();
+        }, 500); // Match the animation duration
+      });
+    });
+
+    // Reset the game: Reset all bubbles to their original state
+    document.getElementById('resetButton').addEventListener('click', function() {
+      // Reset variables
+      timeLeft = 60;
+      score = 0;
+      gameFinished = false;
+      scoreElement.innerText = `Score: ${score}`;
+      timerElement.innerText = `1:00`;
+
+      // Reset all bubbles
+      document.querySelectorAll('.popit').forEach(bubble => {
+        bubble.classList.remove('popped');
+      });
+
+      // Restart the timer
+      clearInterval(timerInterval);
+      setInterval(updateTimer, 1000);
+    });
+  </script>
+
+</body>
+</html>

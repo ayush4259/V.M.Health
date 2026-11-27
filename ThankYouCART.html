@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You for Shopping</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #476efde4, #e1fcff, #ff6060);
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Thank You Container Styles */
+        .thank-you-container {
+            width: 80%;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #e02f2f;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        /* Green Tick Style */
+        .green-tick {
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        /* Heading Styles */
+        h1 {
+            color: #fbfeff;
+            margin-bottom: 1rem;
+            font-size: 2em;
+        }
+
+        /* Order Placed Style */
+        .order-placed {
+            margin-bottom: 1.5rem;
+            font-size: 1.2em;
+            color: #bfbdbdc7;
+        }
+
+        /* Loading Bar Styles */
+        .loading-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #ddd;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, #0bf81b, #4dd0e1);
+            border-radius: 4px;
+            animation: load 3s linear forwards;
+        }
+
+        /* Redirect Message Styles */
+        .redirect-message {
+            font-style: italic;
+            color: #ffffff;
+        }
+
+        /* Keyframes for Loading Animation */
+        @keyframes load {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            function redirectToHome() {
+                window.location.href = '/'; // Replace '/' with your homepage URL
+            }
+            setTimeout(redirectToHome, 3000);
+        });
+    </script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="thank-you-container">
+        <i class="fas fa-check-circle fa-5x green-tick"></i>
+        <h1>Thank You For Shopping With Us!</h1>
+        <p class="order-placed">Your order has been placed.</p>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+        <p class="redirect-message">Redirecting to homepage...</p>
+    </div>
+</body>
+
+</html>

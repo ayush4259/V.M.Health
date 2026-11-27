@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meditation & Wellness Shop</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #99dfff, #FCE4EC, #fdc2c2);
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(to right, #ff0505e9, #c7efffbd);
+      color: rgb(255, 253, 253);
+      text-align: center;
+      padding: 2rem 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    main.product-listing {
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .product-card {
+      width: 28%;
+      margin: 1rem;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .product-image-slider {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      height: 200px;
+    }
+
+    .product-image-slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .product-image-slider img:first-child {
+      opacity: 1;
+    }
+
+    .product-details {
+      padding: 1.5rem;
+      text-align: left;
+    }
+
+    .product-details h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      color: #56ccf2;
+      font-size: 1.2em;
+    }
+
+    .product-details .description {
+      margin-bottom: 1rem;
+      font-style: italic;
+      color: #777;
+      font-size: 0.9em;
+    }
+
+    .product-details .price {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 1.5rem;
+    }
+
+    .add-to-cart {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .add-to-cart:hover {
+      background-color: #45a049;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 960px) {
+      .product-card {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .product-card {
+        width: 100%;
+        margin: 1rem 0;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      background-color: #f2f2f2;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🛒 Welcome to Our Wellness Shop</h1>
+  </header>
+
+  <main class="product-listing">
+    <!-- Product Cards 1 to 9 -->
+    <!-- Use the same structure for each product card -->
+
+    <!-- Example Product Card (Repeat this structure) -->
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-image-slider">
+        <img src="https://m.media-amazon.com/images/I/61a70BmMdaL.jpg" />
+        <img src="https://m.media-amazon.com/images/I/81Usvjc8v8L.jpg" />
+      </div>
+      <div class="product-details">
+        <h3>TREEMAISON Vastu Brown Dowsing Board</h3>
+        <p class="description">Size- 6 Inch | Metaphysical Message Board.</p>
+        <p class="price">₹379.00</p>
+        <a href="#" class="add-to-cart" data-product-id="1">Add to Cart</a>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-image-slider">
+        <img src="https://m.media-amazon.com/images/I/71wPvJQR1BL.jpg" />
+        <img src="https://m.media-amazon.com/images/I/715tpCVa-HL.jpg" />
+      </div>
+      <div class="product-details">
+        <h3>The Yogis Wooden Yoga Trataka Candle Stand</h3>
+        <p class="description">Candle Stand for Opening Third Eye Meditation.</p>
+        <p class="price">₹877.00</p>
+        <a href="#" class="add-to-cart" data-product-id="2">Add to Cart</a>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-image-slider">
+        <img src="https://katalyst.world/cdn/shop/files/DSC05302.jpg" />
+        <img src="https://katalyst.world/cdn/shop/files/8.webp" />
+      </div>
+      <div class="product-details">
+        <h3>Japam Karungali Modern Bracelet</h3>
+        <p class="description">Natural Ebony Wood - 2.8 Inches Diameter.</p>
+        <p class="price">₹799.00</p>
+        <a href="#" class="add-to-cart" data-product-id="3">Add to Cart</a>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-image-slider">
+        <img src="https://m.media-amazon.com/images/I/41lOjElCRaL.jpg" />
+      </div>
+      <div class="product-details">
+        <h3>The Mental Health Kit Guide</h3>
+        <p class="description">Mindfulness, stress management & stoicism tools.</p>
+        <p class="price">₹499.00</p>
+        <a href="#" class="add-to-cart" data-product-id="4">Add to Cart</a>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card">
+      <div class="product-image-slider">
+        <img src="https://m.media-amazon.com/images/I/41HhAcwzzNL.jpg" />
+        <img src="https://m.media-amazon.com/images/I/712J-uj9T0L.jpg" />
+      </div>
+      <div class="product-details">
+        <h3>Yoga Mat for Women and Men</h3>
+        <p class="description">4mm Extra Thick Mat with Anti Slip and Strap.</p>
+        <p class="price">₹599.00</p>
+        <a href="#" class="add-to-cart" data-product-id="5">Add to Cart</a>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card">
+      <div class="product-image-slider">
+        <img src="https://m.media-amazon.com/images/I/61hQzwmYZ5L._SX679_.jpg" />
+        <img src="https://m.media-amazon.com/images/I/61yWGir-2qL._SX679_.jpg" />
+      </div>
+      <div class="product-details">
+        <h3>Crystal Healing Stones Kit</h3>
+        <p class="description">A set of chakra crystals for positive energy flow.</p>
+        <p class="price">₹699.00</p>
+        <a href="#" class="add-to-cart" data-product-id="6">Add to Cart</a>
+      </div>
+    </div>
+
+  

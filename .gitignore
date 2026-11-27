@@ -1,0 +1,24 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+myenv/
+venv/
+.venv/
+
+# XAMPP installation
+Xampp/
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Editor settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

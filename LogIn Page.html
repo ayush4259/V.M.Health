@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Login</title>
+    <style>
+        :root {
+            --primary-color: #c8fef0;
+            --secondary-color: #ccd6f6;
+            --text-color: #8892b0;
+            --celestial-blue: #3da9de;
+            --white: #ffffff;
+            --red: #ff4d4d;
+            --success-green: #4BB543;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-section {
+            background: linear-gradient(to bottom, var(--secondary-color), var(--white), var(--celestial-blue));
+            color: var(--text-color);
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://wallpapercave.com/uwp/uwp3715998.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-color);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px var(--primary-color);
+        }
+
+        .login-button {
+            background: linear-gradient(to right, var(--red), var(--celestial-blue));
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .bubble {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: bubbleEffect 0.6s ease-out forwards;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes bubbleEffect {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(10);
+                opacity: 0;
+            }
+        }
+
+        .social-login {
+            margin-top: 2rem;
+        }
+
+        .social-login button {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-login button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-login i {
+            margin-right: 0.5rem;
+        }
+
+        .animation-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 1rem;
+            background-color: var(--success-green);
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                max-width: 90%;
+                padding: 1.5rem;
+            }
+
+            .social-login button {
+                display: block;
+                margin: 0.5rem auto;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section class="login-section">
+    <div class="parallax-bg"></div>
+    <div class="login-container">
+        <h2>Log In</h2>
+        <form class="login-form" method="post" action="http://localhost/backend/login.php">
+
+            <div class="form-group">
+                <label for="email">Email ID</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Your Password" required>
+            </div>
+            <button type="submit" class="login-button">Log In</button>
+        </form>
+        <div class="social-login">
+            <button class="google-button" onclick="location.href='https://www.google.com/'">
+                <i class="fab fa-google"></i> Sign In with Google
+            </button>
+            <button class="linkedin-button" onclick="location.href='https://www.linkedin.com/'">
+                <i class="fab fa-linkedin"></i> Sign In with LinkedIn
+            </button>
+        </div>
+        <div class="success-message" id="successMsg">Login Successful!</div>
+    </div>
+</section>
+
+<script>
+    // Parallax Background
+    document.addEventListener('scroll', function () {
+        const parallaxBg = document.querySelector('.parallax-bg');
+        let scrollPosition = window.pageYOffset;
+        parallaxBg.style.transform = 'translateY(' + scrollPosition * 0.4 + 'px)';
+    });
+
+    // Floating animation circles
+    const loginContainer = document.querySelector('.login-container');
+    for (let i = 0; i < 5; i++) {
+        const circle = document.createElement('div');
+        circle.classList.add('animation-element');
+        circle.style.left = Math.random() * 100 + '%';
+        circle.style.top = Math.random() * 100 + '%';
+        circle.style.animationDelay = Math.random() * 2 + 's';
+        loginContainer.appendChild(circle);
+    }
+
+    // Bubble effect and form submit handling
+    document.querySelector('.login-form').addEventListener('click', function (e) {
+        // Create bubble where user clicked
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        bubble.style.left = e.clientX + 'px';
+        bubble.style.top = e.clientY + 'px';
+        document.body.appendChild(bubble);
+
+        // Remove after animation
+        setTimeout(() => {
+            bubble.remove();
+        }, 600);
+    });
+
+    document.querySelector('.login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const successMsg = document.getElementById('successMsg');
+        successMsg.style.display = 'block';
+
+        setTimeout(() => {
+            successMsg.style.display = 'none';
+        }, 3000);
+    });
+</script>
+
+<!-- Font Awesome (for icons) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

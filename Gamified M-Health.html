@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamified Section</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@600&family=Roboto+Slab:wght@500&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background: url('https://wallpapercave.com/wp/wp6487025.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Container for Cards */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            width: 80%;
+            max-width: 1000px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        /* Card Styling */
+        .card {
+            width: 400px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s ease, box-shadow 0.3s ease;
+            text-align: center;
+            perspective: 1500px;
+        }
+
+        .card:hover {
+            transform: rotateY(15deg) rotateX(10deg);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Card Image */
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid #fff;
+            transition: transform 0.3s ease;
+        }
+
+        /* Card Content */
+        .card-content {
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Stylish Cursive Fonts for Titles */
+        .card-content h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+            letter-spacing: 1px;
+        }
+
+        .card-content p {
+            font-size: 1em;
+            margin-bottom: 20px;
+            color: #ccc;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        /* Play Button Styling */
+        .play-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #3ac13fbe;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 2px solid #43b347c2;
+            transition: background-color 0.3s ease, transform 0.5s ease, border 0.3s ease;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Border and Spin Effect on Play Button */
+        .play-button:hover {
+            background-color: #26f949bc;
+            transform: rotate(360deg);
+            border: 2px solid #fff5f5ae;
+        }
+
+        /* Fade-In Animation for the Whole Page */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* 3D Effect for Card Rotation */
+        .card:hover .card-content {
+            transform: translateZ(30px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <img src="https://cdn.vectorstock.com/i/1000x1000/58/43/nature-herbal-leaves-logo-icon-vector-23845843.webp" alt="Breathing Techniques">
+            <div class="card-content">
+                <h2>Breathing Techniques.</h2>
+                <p>Reduce stress and anxiety with these simple breathing exercises.</p>
+                <a href="Game 1 Breathin Tech.html" class="play-button">Play It</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://img.freepik.com/free-vector/flat-design-pop-it-illustration_23-2149439778.jpg?t=st=1741045033~exp=1741048633~hmac=289d26855d8e79e77eb3d7ad4b445ae1dcbcaae2737ce3aed731a911486f8ad7&w=900" alt="Pop It Game">
+            <div class="card-content">
+                <h2>Pop-It Game.</h2>
+                <p>Relax and unwind by popping bubbles in this satisfying game.</p>
+                <a href="Game 2 Pop-up.html" class="play-button">Play It</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

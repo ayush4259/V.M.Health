@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Self-Guide to Mental Wellbeing</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Root Variables for color and styles */
+        :root {
+            --primary-color: #fa1a64;
+            --secondary-color: #ccd6f6;
+            --text-color: #d3daf0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --box-shadow: 0 4px 8px rgba(247, 74, 74, 0.716);
+            --button-bg: rgba(0, 0, 0, 0.6);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #1a74ce, #32c9f7, #f02121);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* General Section Styles */
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 15px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(242, 250, 246, 0.4);
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        /* Problem Overview Section */
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .problem-card {
+            padding: 1.5rem;
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--box-shadow);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .problem-card h4 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .problem-card:hover {
+            box-shadow: 0 8px 20px rgba(242, 250, 246, 0.6);
+        }
+
+        /* Meditation Slider Section */
+        .meditation-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1rem;
+            padding-bottom: rem;
+        }
+
+        .meditation-card {
+            flex: 0 0 55%;
+            padding: 1rem;
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--box-shadow);
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .meditation-card img {
+            left: 90%;
+            width: 70%;
+            height: 198%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .meditation-card .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: none;
+        }
+
+        .meditation-card:hover .play-btn {
+            display: block;
+        }
+
+        /* YouTube Thumbnails Section */
+        .youtube-thumbnails {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 4rem;
+        }
+
+        .youtube-thumbnail {
+            position: relative;
+            width: 100%;
+            max-width: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .youtube-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .youtube-thumbnail:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .youtube-thumbnail a {
+            display: block;
+            padding: 10px;
+            color: var(--primary-color);
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.2rem;
+            background-color: var(--button-bg);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .youtube-thumbnail:hover a {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Affirmations and Mantras Section */
+        .mantra-list {
+            font-style: italic;
+            padding: 1rem;
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            box-shadow: var(--box-shadow);
+            margin-top: 3rem;
+        }
+
+        .mantra-list p {
+            margin: 0.5rem 0;
+        }
+
+        /* Helpful Section */
+        .helpful-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .helpful-tip {
+            padding: 1.5rem;
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Helpful Videos Slider */
+        .helpful-videos {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            margin-top: 4rem;
+        }
+
+        .video-card {
+            flex: 0 0 25%;
+            padding: 1.5rem;
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--box-shadow);
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .video-card iframe {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+        }
+
+        .video-card:hover {
+            box-shadow: 0 8px 20px rgba(242, 250, 246, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .problems-grid,
+            .meditation-slider,
+            .helpful-videos {
+                grid-template-columns: 1fr;
+            }
+
+            .meditation-card {
+                flex: 0 0 100%;
+            }
+
+            .youtube-thumbnails {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .youtube-thumbnail {
+                max-width: 100%;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="self-guide-section">
+        <div class="container">
+            <h2>Your Self-Guide to Mental Wellbeing</h2>
+
+            <!-- Section: Problem Overview -->
+            <section class="problems-overview">
+                <h3>Understanding Your Concerns</h3>
+                <p>Explore common mental health challenges and gain insights into your emotional well-being. Remember, this is just an overview. Professional help is essential for accurate diagnosis and treatment.</p>
+                <div class="problems-grid">
+                    <div class="problem-card">
+                        <h4>Anxiety</h4>
+                        <p>Excessive worry or fear. Can interfere with daily life.</p>
+                    </div>
+
+                    <div class="problem-card">
+                        <h4>Depression</h4>
+                        <p>Persistent sadness or loss of interest. Can affect thoughts and behaviors.</p>
+                    </div>
+
+                    <div class="problem-card">
+                        <h4>Stress</h4>
+                        <p>Emotional or physical tension. Can stem from various sources.</p>
+                    </div>
+
+                    <div class="problem-card">
+                        <h4>Burnout</h4>
+                        <p>Physical or mental exhaustion caused by prolonged stress.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Meditation Techniques -->
+            <section class="meditation-techniques">
+                <h3>Meditation Techniques for Calm and Focus</h3>
+                <p>Explore these methods to achieve mental clarity and relaxation.</p>
+                <div class="meditation-slider">
+                    <div class="meditation-card">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/tybOi4hjZFQ?si=xIrriN-2Q5ah5ZWd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <h4>Deep Breathing</h4>
+                        <p>Balances energy flow. <a href="https://www.youtube.com/watch?v=tybOi4hjZFQ" target="_blank"> YouTube Link</a>
+                        </p>
+                    </div>
+                    
+                    <div class="meditation-card">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/0RYyQRQFgFk?si=EO9xxAmEMGSYhUiX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <h4>Visualization</h4>
+                        <p>Imagine a peaceful scene. Focus on details to calm the mind. <a href="https://www.youtube.com/watch?v=0RYyQRQFgFk" target="_blank">Watch on YouTube</a></p>
+                    </div>
+
+                    <div class="meditation-card">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/0tBG0LAuksE?si=SETY77oxXnowHZrf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <h4>Body Scan</h4>
+                        <p>Focus attention on different parts of your body, releasing tension. <a href="https://www.youtube.com/watch?v=0tBG0LAuksE" target="_blank">Watch on YouTube</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Affirmations and Mantras -->
+            <section class="affirmations">
+                <h3>Positive Affirmations & Mantras</h3>
+                <div class="mantra-list">
+                    <p>"I am enough."</p>
+                    <p>"I trust myself to overcome challenges."</p>
+                    <p>"Every day, I am becoming a better version of myself."</p>
+                    <p>"I am worthy of love, success, and happiness."</p>
+                    <p>"My mind is clear, and my body is strong."</p>
+                    <p>"I choose peace and positivity."</p>
+                    <p>"I release all negative thoughts and embrace my strength."</p>
+                </div>
+            </section>
+
+            <!-- Section: Helpful Videos -->
+            <section class="helpful-videos">
+                <h3>Helpful Videos</h3>
+                <div class="helpful-videos">
+                    <div class="video-card">
+                        <iframe width="56" height="5" src="https://www.youtube.com/embed/u71_KzUOXlg?si=gTrWtBSr_2oCRj_F" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Pranayam</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/KuuoLT-fq4s?si=S6U0lIqOB2ce6iIb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Achieve Inner Peace & Healing</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/bAl8OnjXO8A?si=5YJiTdtxd0JJgOI7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Self Healing Meditation</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/4qIKCi8ZVhg?si=ncxV_eP6trL9bW5p" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>11 Basic Mudras You Need To Know And The Philosophy Behind Them</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe src="https://www.youtube.com/embed/rrxoJj-wHgg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <h3>Pranayam</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe src="https://www.youtube.com/embed/QHLQmdd4lHU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <h3>Pranayam</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe src="https://www.youtube.com/embed/KHF8OqlbQLw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <h3>Pranayam</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/XXlniQ2dTDk?si=k3bzy2oc87ByUqnk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3> Most Powerful Manifestation Technique | त्राटक Sadhna</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe src="https://www.youtube.com/embed/FSYwQwFvqMI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <h3>Pranayam</h3>
+                    </div>
+                    <div class="video-card">
+                        <iframe src="https://www.youtube.com/embed/U8fvk-x7c9w" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <h3>Pranayam</h3>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+</body>
+
+</html>

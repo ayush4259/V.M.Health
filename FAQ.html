@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Mental Health Support - FAQ</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll */
+            background-color: #f4f4f4;
+            /* Default background color */
+        }
+
+        header {
+            background: rgba(232, 239, 246, 0.3);
+            /* Black with opacity */
+            color: rgb(255, 255, 255);
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 2px 5px rgba(118, 168, 254, 0.474);
+            position: relative;
+            z-index: 2;
+            /* Ensure header is above background */
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+        }
+
+        /* Background Image Styles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            /* Place behind everything */
+            opacity: 0.7;
+            /* Adjust opacity as needed */
+            animation: slideshow 15s infinite;
+        }
+
+        /* Keyframes for Background Slideshow */
+        @keyframes slideshow {
+            0% {
+                background-image: url('https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHR2NnhqMWticnhpb3F5dDBpZnk5eXR6cDc2OHltb3dnenEzYnpnbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26gsk53ZCr5TtZXGw/giphy.gif');
+            }
+
+            33.33% {
+                background-image: url('https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExeDU2dmNmcXlqd3Y2ZWd3OTQ1dDJ5dmpwd2x4aHRwNHBhYmtmOGdueCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUA7b4arnbo3THfzi0/giphy.gif');
+            }
+
+            66.66% {
+                background-image: url('https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWM4MWdkNTB3aXF0NGJocTIzejZkZGc0dWM1cWM2bHJsaDF6cng4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ohhwrc9cS3agj4afC/giphy.gif');
+            }
+
+            100% {
+                background-image: url('https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg1ZDFobzRtNmlxaHdpMXE5YXF5OXEweGF0c3NnZDA0aWdmeHgxaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l3vR9AY7Wjee8T9As/giphy.gif');
+            }
+        }
+
+        /* FAQ Container Styles */
+        .faq-container {
+            width: 80%;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: rgba(233, 252, 255, 0.19);
+            /* Semi-transparent white */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(99, 99, 99, 0.745);
+            position: relative;
+            z-index: 1;
+            /* Ensure above the background */
+        }
+
+        /* FAQ List Styles */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* FAQ Item Styles */
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #bfb2b2;
+            padding-bottom: 1rem;
+        }
+
+        /* FAQ Question Styles */
+        .faq-question {
+            background-color: #f0f9ff86;
+            color: #333;
+            border: none;
+            padding: 1rem;
+            text-align: left;
+            width: 100%;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background-color: #e0e0e0;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+
+        /* FAQ Answer Styles */
+        .faq-answer {
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            display: none;
+            /* Hidden by default */
+        }
+
+        .faq-answer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: rgba(0, 0, 0, 0.3);
+            /* Black with opacity */
+            color: white;
+            position: relative;
+            z-index: 2;
+            /* Ensure footer is above background */
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .faq-container {
+                width: 90%;
+                padding: 1rem;
+            }
+
+            .faq-question {
+                font-size: 1em;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <h1>Frequently Asked Questions</h1>
+    </header>
+
+    <div class="faq-container">
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">
+                    How do I create an account?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Creating an account is easy! Just click the "Sign Up" button in the navigation bar and follow the
+                    instructions.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    What types of mental health support do you offer?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    We offer a range of support options, including therapy, counseling, self-help resources, and a
+                    support community.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How is my privacy protected on the platform?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    We take your privacy seriously. All data is encrypted, and we adhere to strict confidentiality
+                    guidelines.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    What should I do in a mental health crisis?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    In a crisis, use the Crisis SOS Button on our platform to connect with immediate support.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How we collect the data and what do we do with data.
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    We collect your data to provide you with relevant information and to provide a safe experience with
+                    us.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How much time a user has to give to the platform.
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    That's completely up to you! Our platform is desinged to suit your personal preference.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Virtual Mental Health Support</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    // Toggle active class on the question
+                    this.classList.toggle('active');
+
+                    // Toggle display of the answer
+                    const answer = this.nextElementSibling;
+                    if (answer.style.display === 'block') {
+                        answer.style.display = 'none';
+                    } else {
+                        answer.style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

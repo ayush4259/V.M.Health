@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathe-App</title>
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background: url('https://pplx-res.cloudinary.com/image/upload/v1740944870/user_uploads/dujTVhxsNVMSNgg/Screenshot-2025-03-03-011726.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 20px;
+        }
+
+        /* App Heading */
+        h1 {
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5em;
+            color: #fff;
+        }
+
+        /* Circle Container */
+        .circle-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 30px;
+        }
+
+        /* Outer Circle */
+        .outer-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.779);
+            position: absolute;
+            top: 70%;
+            left: 7%;
+            z-index: 1;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            /* Added animation */
+            animation: rotate 16s linear infinite;
+            transform-origin: center center;
+            /* Changed animation to be a border */
+            border-color: rgba(255, 255, 255, 0.3) transparent transparent rgba(255, 255, 255, 0.3);
+            /* Corrected pointer position */
+            transform: rotate(-45deg);
+        }
+
+        /* Rotate Animation Keyframes */
+        @keyframes rotate {
+            0% {
+                transform: rotate(-45deg);
+            }
+
+            33.333% {
+                transform: rotate(75deg);
+            }
+
+            66.666% {
+                transform: rotate(195deg);
+            }
+
+            100% {
+                transform: rotate(315deg);
+            }
+        }
+
+        /* Inner Circle */
+        .inner-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 1.5em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        /* Pointer Container */
+        .pointer-container {
+            position: absolute;
+            top: 162px;
+            left: 25px;
+            width: 300px;
+            height: 200px;
+            z-index: 1;
+            /* Added animation */
+            animation: pointerRotate 9s linear infinite;
+            transform-origin: bottom center;
+        }
+
+        /* Pointer */
+        .pointer {
+            position: absolute;
+            top: 6%;
+            left: 45%;
+            width: 20px;
+            height: 18px;
+            border-radius: 90%;
+            background-color: #fff;
+            transform: translateX(-50%) translateY(-50%);
+        }
+
+        @keyframes pointerRotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            33.333% {
+                transform: rotate(120deg);
+            }
+
+            66.666% {
+                transform: rotate(240deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1></h1>
+        <div class="circle-container">
+            <div class="outer-circle">
+                <div class="inner-circle" id="innerCircle">
+                    Breathe Out!
+                </div>
+            </div>
+            <div class="pointer-container">
+                <div class="pointer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set up variables for elements
+        const innerCircle = document.getElementById('innerCircle');
+        const outerCircle = document.querySelector('.outer-circle');
+        const pointerContainer = document.querySelector('.pointer-container');
+
+        // Function to simulate breathing animation
+        function breatheAnimation() {
+            // Breathe In (7 seconds)
+            innerCircle.innerText = "Breathe IN!";
+            setTimeout(() => {
+                // Hold (4 seconds)
+                innerCircle.innerText = "Hold!";
+                setTimeout(() => {
+                    // Breathe Out (7 seconds)
+                    innerCircle.innerText = "Breathe OUT!";
+                    setTimeout(breatheAnimation, 7000); // Restart the cycle after 7 seconds of breathing out
+                }, 4000); // Hold for 4 seconds
+            }, 7000); // Wait 7 seconds for the inhale
+        }
+
+        // Start the animation loop
+        breatheAnimation();
+    </script>
+</body>
+
+</html>

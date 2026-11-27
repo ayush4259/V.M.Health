@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Meeting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ef5350, #eceff1, #42a5f5);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            perspective: 1000px;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px;
+            padding: 40px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        /* Video Section */
+        .video-section {
+            width: 100%;
+            text-align: center;
+            transform: translateZ(5px);
+            margin-bottom: 40px; /* Increased margin for better spacing */
+        }
+
+        .video-section h2 {
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-transform: uppercase; /* Added uppercase styling */
+            letter-spacing: 3px; /* Spacing between letters */
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 10px 0;
+            border-radius: 5px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+        }
+
+        .video-placeholder {
+            /* Removed background behind the text */
+            padding: 50px;
+            font-size: 2em;
+            color: rgba(255, 254, 254, 0.855);
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        /* 3D Text Styling */
+        .logo-text {
+            font-size: 2.5em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .logo-text::before,
+        .logo-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: inherit;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .logo-text::before {
+            text-shadow: -1px 0 1px rgba(0, 0, 0, 0.8);
+            clip: rect(0, 100%, 50%, 0);
+        }
+
+        .logo-text::after {
+            text-shadow: 1px 0 1px rgba(0, 0, 0, 0.8);
+            clip: rect(50%, 100%, 100%, 0);
+        }
+
+        .video-placeholder p {
+            opacity: 0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Info Section */
+        .info-section {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateZ(40px);
+            margin-bottom: 20px;
+        }
+
+        .meeting-details,
+        .join-section {
+            width: 48%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            /* Removed hover effect */
+        }
+
+        /* Increase margin between cards */
+        .meeting-details {
+            margin-right: 4%; /* Added margin to separate the cards */
+        }
+
+        .meeting-details h2,
+        .join-section h2 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        /* Join Button */
+        .join-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #45ba49;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-size: 1.1em;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .join-button:hover {
+            background-color: #33c83a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .join-button:active {
+            transform: scale(0.95);
+        }
+
+        .join-button i {
+            margin-right: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .video-section,
+            .info-section {
+                width: 90%;
+                margin-bottom: 30px;
+            }
+
+            .info-section {
+                flex-direction: column;
+            }
+
+            .meeting-details,
+            .join-section {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            /* Reduced margin on smaller screens */
+            .meeting-details {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Video Section -->
+        <div class="video-section">
+            <h2>Video Conference</h2>
+            <div class="video-placeholder">
+                <div class="logo-text" data-text="Welcome to One-On-One Room">Welcome to One-On-One Room</div>
+            </div>
+        </div>
+
+        <!-- Modified Info Section -->
+        <div class="info-section">
+            <div class="meeting-details">
+                <h2>Meeting Details</h2>
+                <p><strong>Topic:</strong> One-on-One Session</p>
+                <p><strong>Date:</strong> March 32, 2025</p>
+                <p><strong>Time:</strong> 10:00 AM - 11:00 AM</p>
+            </div>
+
+            <div class="join-section">
+                <h2>Ready to Join?</h2>
+                <a href="WEB_UIKITS.html" class="join-button">
+                    <i class="fas fa-link"></i> Join the Meeting
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

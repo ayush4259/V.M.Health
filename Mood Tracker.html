@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Mood Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #ef5350, #42a5f5); /* Gradient from red to blue */
+            background-size: cover; /* Ensures the gradient stretches fully */
+            height: 100vh; /* Ensures the background fills the entire screen */
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+        }
+
+        .mood-icon {
+            font-size: 1.5em; /* Reduce size of the mood icons */
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .mood-icon:hover {
+            transform: scale(1.2);
+        }
+
+        /* Optional: Add some padding or margin to prevent icon collision */
+        .mood-icon img {
+            width: 40px; /* Adjust the image size */
+            height: 40px; /* Adjust the image size */
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive; /* Apply cursive font to the title */
+        }
+
+        /* New background gradient for form container */
+        .mood-form-container {
+            background-color: rgba(255, 255, 255, 0.518); /* Light white background with opacity */
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .entry-container {
+            background-color: rgba(217, 229, 236, 0.671); /* Light white background with opacity */
+            border-radius: 1rem;
+            padding: 1rem;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-gray {
+            color: black; /* Black text color to contrast with the white background */
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-4">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-center text-purple-600 mb-8 mt-4">Daily Mood Tracker</h1>
+
+        <!-- Form container with gradient background -->
+        <div class="mood-form-container mb-6">
+            <div id="moodEntryForm" class="space-y-4">
+                <div class="flex gap-4 justify-center mb-6">
+                    <span class="mood-icon" id="mood5" alt="Very Happy" onclick="selectMood(5)">
+                        <img src="https://emojiisland.com/cdn/shop/products/17_large.png?v=1571606116" alt="Very Happy">
+                        <i class="fas fa-smile-beam text-yellow-400"></i>
+                    </span>
+                    <span class="mood-icon" id="mood4" alt="Happy" onclick="selectMood(4)">
+                        <img src="https://emojiisland.com/cdn/shop/products/Slightly_Smiling_Face_Emoji_87fdae9b-b2af-4619-a37f-e484c5e2e7a4_grande.png?v=1571606036" alt="Happy">
+                        <i class="fas fa-smile text-yellow-400"></i>
+                    </span>
+                    <span class="mood-icon" id="mood3" alt="Neutral" onclick="selectMood(3)">
+                        <img src="https://emojiisland.com/cdn/shop/products/Neutral_Emoji_icon_9f1cc93a-f984-4b6c-896e-d24a643e4c28_large.png?v=1571606091" alt="Neutral">
+                        <i class="fas fa-meh text-yellow-400"></i>
+                    </span>
+                    <span class="mood-icon" id="mood2" alt="Sad" onclick="selectMood(2)">
+                        <img src="https://emojiisland.com/cdn/shop/products/Emoji_Icon_-_Sad_Emoji_large.png?v=1571606093" alt="Sad">
+                        <i class="fas fa-frown text-yellow-400"></i>
+                    </span>
+                    <span class="mood-icon" id="mood1" alt="Very Sad" onclick="selectMood(1)">
+                        <img src="https://emojiisland.com/cdn/shop/products/Crying_Emoji_Icon_2_large.png?v=1571606091" alt="Very Sad">
+                        <i class="fas fa-sad-tear text-yellow-400"></i>
+                    </span>
+                </div>
+                <div class="flex gap-4">
+                    <input type="date" id="entryDate"
+                        class="flex-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    <textarea id="noteText" placeholder="How are you feeling today?"
+                        class="flex-2 p-2 border rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-purple-400"></textarea>
+                    <button onclick="addEntry()"
+                        class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition-colors">
+                        Add Entry
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Entries List Container -->
+        <div id="entriesList" class="space-y-4">
+            <!-- Entries will be displayed here -->
+        </div>
+    </div>
+
+    <script>
+        let selectedMood = 3;
+        let entries = JSON.parse(localStorage.getItem('moodEntries')) || [];
+
+        function selectMood(mood) {
+            selectedMood = mood;
+            document.querySelectorAll('#moodEntryForm span').forEach(img => {
+                img.classList.remove('text-purple-500');
+            });
+            document.getElementById(`mood${mood}`).classList.add('text-purple-500');
+        }
+
+        function addEntry() {
+            const date = document.getElementById('entryDate').value;
+            const note = document.getElementById('noteText').value;
+
+            if (!date) {
+                alert('Please select a date');
+                return;
+            }
+
+            const entry = {
+                date,
+                mood: selectedMood,
+                note,
+                id: Date.now()
+            };
+
+            entries.unshift(entry);
+            localStorage.setItem('moodEntries', JSON.stringify(entries));
+            renderEntries();
+
+            // Reset form
+            document.getElementById('noteText').value = '';
+            document.getElementById('entryDate').value = '';
+            selectedMood = 3;
+            document.querySelectorAll('#moodEntryForm span').forEach(img => {
+                img.classList.remove('text-purple-500');
+            });
+
+            // Show random prompt
+            const prompts = [
+                "Good luck for today!",
+                "Be strong, you got this!",
+                "Keep smiling, it's contagious!",
+                "You're doing great, keep it up!",
+                "Stay positive and focused!"
+            ];
+            const randomPrompt = prompts[Math.floor(Math.random() * prompts.length)];
+            alert(randomPrompt);
+        }
+
+        function deleteEntry(id) {
+            entries = entries.filter(entry => entry.id !== id);
+            localStorage.setItem('moodEntries', JSON.stringify(entries));
+            renderEntries();
+        }
+
+        function renderEntries() {
+            const container = document.getElementById('entriesList');
+            container.innerHTML = entries.map(entry => {
+                const moodIcon = document.getElementById(`mood${entry.mood}`).outerHTML;
+                return `
+                    <div class="entry-container flex items-center gap-4">
+                        ${moodIcon}
+                        <div class="flex-1 text-gray">
+                            <div class="text-sm">${new Date(entry.date).toLocaleDateString()}</div>
+                            <div>${entry.note}</div>
+                        </div>
+                        <button onclick="deleteEntry(${entry.id})" class="text-red-500 hover:text-red-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Set today's date as default
+        document.getElementById('entryDate').valueAsDate = new Date();
+        renderEntries();
+    </script>
+</body>
+
+</html>
