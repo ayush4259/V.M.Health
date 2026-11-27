@@ -15,7 +15,33 @@ A multi-page web application prototype that brings everyday mental-wellbeing res
 | **Mood data** | Browser `localStorage` |
 | **Entry point** | `index.html` |
 
-*The repository and commit history on GitHub provide the project’s creation and development timeline, so a year is intentionally not included in the repository name or repeated here.*
+*The repository and commit history on GitHub provide the project's creation and development timeline, so a year is intentionally not included in the repository name or repeated here.*
+
+## Website preview
+
+### Version 1.0
+
+The following screenshots show the current published interface for version 1.0.
+
+**Homepage**
+
+![V.M.Health v1.0 homepage](Shots/version1.0/Homepage%20preview%20v1.0.png)
+
+**Landing page**
+
+![V.M.Health v1.0 landing page](Shots/version1.0/Landing%20page%20preview%20v1.0.png)
+
+### Screenshot version history
+
+Screenshots are organised by project version so that future redesigns can be viewed without replacing earlier previews.
+
+| Version | Folder | Status |
+|---|---|---|
+| **v1.0** | `Shots/version1.0/` | Current published preview |
+| **v2.0** | `Shots/version2.0/` | Reserved for a future major redesign |
+| **v3.0** | `Shots/version3.0/` | Reserved for a later major redesign |
+
+When a new major interface version is ready, add its screenshots to the matching folder and update this section so the latest version appears first. Keep older version folders as a visual history of the project.
 
 ## Overview
 
@@ -63,6 +89,10 @@ V.M.Health/
 │   └── AI Bot/
 │       ├── app.py
 │       └── Requirement.txt
+├── Shots/
+│   └── version1.0/
+│       ├── Homepage preview v1.0.png
+│       └── Landing page preview v1.0.png
 ├── Home.gif
 └── supporting HTML, CSS, JavaScript and media files
 ```
