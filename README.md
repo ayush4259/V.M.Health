@@ -25,11 +25,11 @@ The following screenshots show the current published interface for version 1.0.
 
 **Homepage**
 
-![V.M.Health v1.0 homepage](https://raw.githubusercontent.com/ayush4259/V.M.Health/main/Shots/version1.0/%20Landing%20Page%20Preview%20v1.0.png)
+![V.M.Health v1.0 homepage](https://raw.githubusercontent.com/ayush4259/V.M.Health/main/Shots/version1.0/Homepage%20preview%20v1.0.png)
 
 **Landing page**
 
-![V.M.Health v1.0 landing page](https://raw.githubusercontent.com/ayush4259/V.M.Health/main/Shots/version1.0/Homepage%20preview%20v1.0.png)
+![V.M.Health v1.0 landing page](https://raw.githubusercontent.com/ayush4259/V.M.Health/main/Shots/version1.0/%20Landing%20Page%20Preview%20v1.0.png)
 
 ### Screenshot version history
 
