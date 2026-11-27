@@ -1,42 +1,55 @@
 # V.M.Health — Virtual Mental Wellbeing Platform
 
-A multi-page web application prototype focused on making everyday mental-wellbeing resources easier to explore through a single digital interface. V.M.Health brings together self-guided content, mood journaling, breathing activities and an AI-powered question-and-answer chatbot.
+A multi-page web application prototype that brings everyday mental-wellbeing resources into one place. The project combines a browser-based interface for wellness content and mood tracking with a separate Python/Streamlit question-and-answer chatbot prototype.
 
-> **Project status:** Academic / learning prototype. The repository contains front-end interface pages and a separate Streamlit chatbot prototype. Authentication, payments, therapy bookings and other service-style screens should be treated as interface demonstrations unless independently connected to production services.
+> **Project status:** Academic / learning prototype. This repository demonstrates front-end pages and a separately run chatbot. It is not a production healthcare service.
 
-## Project Overview
+## Project at a glance
 
-V.M.Health is organised as a collection of connected pages built primarily with **HTML, CSS and JavaScript**. The experience is designed around accessible navigation and interactive wellness resources, with a separate Python-based chatbot application.
-
-The main entry point is `index.html`.
-
-## Key Modules
-
-| Module | Description |
+| | |
 |---|---|
-| Main landing page | Introduces the platform and provides navigation to its sections. |
-| Mood tracker | Lets a user select a mood, add a dated note and review entries stored in the browser's `localStorage`. |
-| Guided breathing activity | Provides an animated breathing cycle with inhale, hold and exhale phases. |
-| Self-help guide | Presents wellbeing information, tips and embedded media resources. |
-| AI Q&A chatbot | A separate Streamlit application using LangChain and Groq model integration. |
-| Supporting pages | Includes About, Services, Contact, FAQ, login, registration, cart and payment-interface pages. |
+| **Category** | Web application / digital wellbeing |
+| **Status** | Prototype |
+| **Front end** | HTML5, CSS3, JavaScript |
+| **Chatbot prototype** | Python, Streamlit, LangChain, Groq integration |
+| **Mood data** | Browser `localStorage` |
+| **Entry point** | `index.html` |
 
-## Technology Stack
+*The repository and commit history on GitHub provide the project’s creation and development timeline, so a year is intentionally not included in the repository name or repeated here.*
 
-**Web interface**
+## Overview
+
+V.M.Health explores how a single web experience can make self-guided wellbeing resources easier to discover and use. The interface is organised into connected pages, while the chatbot is maintained as a separate Streamlit application under `Backend Dev/AI Bot/`.
+
+The project is intended to demonstrate web development, client-side interaction, page organisation and an initial integration with a language-model-powered Q&A workflow.
+
+## Features and modules
+
+| Module | Current implementation |
+|---|---|
+| Landing page | Main entry point and navigation to platform sections |
+| Mood tracker | Mood selection and dated notes stored in browser `localStorage` |
+| Guided breathing | Animated breathing activity with inhale, hold and exhale phases |
+| Self-help guide | Wellbeing information, tips and media resources |
+| Q&A chatbot | Separate Streamlit app using LangChain and the ChatGroq integration |
+| Supporting pages | About, services, contact, FAQ, login, registration, cart and payment-interface screens |
+
+## Technology stack
+
+**Web application**
 - HTML5
 - CSS3
 - JavaScript
-- Browser `localStorage` for mood-entry persistence
+- Browser `localStorage`
 
 **Chatbot prototype**
 - Python
 - Streamlit
 - LangChain
-- LangChain Groq integration
-- python-dotenv
+- `langchain-groq`
+- `python-dotenv`
 
-## Repository Structure
+## Repository structure
 
 ```text
 V.M.Health/
@@ -51,63 +64,64 @@ V.M.Health/
 │       ├── app.py
 │       └── Requirement.txt
 ├── Home.gif
-└── ... supporting HTML, CSS, JavaScript and media files
+└── supporting HTML, CSS, JavaScript and media files
 ```
 
-## Getting Started
+## Run locally
 
-### 1. Run the website
+### 1. Web application
 
-1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` with the **Live Server** extension, or open the file directly in a browser.
-4. Use the navigation menu to explore the available pages.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ayush4259/V.M.Health.git
+   ```
+2. Open the `V.M.Health` folder in Visual Studio Code.
+3. Open `index.html` using the Live Server extension, or open the file directly in a browser.
+4. Use the site navigation to explore the available pages.
 
-Some pages load external fonts, icons, images or scripts, so an internet connection may be required for those resources.
+Some pages may load external fonts, icons, images or scripts and therefore require an internet connection.
 
-### 2. Run the chatbot prototype
+### 2. Chatbot prototype
 
-Use Python 3 and run the following commands from the repository root:
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
+The chatbot is a separate Python application. From the repository root, create and activate a virtual environment.
 
 **Windows PowerShell**
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux**
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the listed dependencies and launch Streamlit:
+Install dependencies and launch Streamlit:
 
 ```bash
 pip install -r "Backend Dev/AI Bot/Requirement.txt"
 streamlit run "Backend Dev/AI Bot/app.py"
 ```
 
-The chatbot code reads `LANGCHAIN_API_KEY` from the environment and prompts for a model API key in its sidebar. Add the required value to a local `.env` file where appropriate. **Never commit API keys, passwords or your `.env` file.**
+The chatbot source uses the ChatGroq integration and offers model selection in its sidebar. Its API-key configuration should be checked against the installed LangChain/Groq package version before use; the current interface labels the key field as an OpenAI API key, so provider configuration may need adjustment.
 
-## Implementation Notes
+**Security:** Supply credentials locally. Never commit API keys, passwords, tokens, or a `.env` file to the repository.
 
-- Mood entries are stored in the current browser using `localStorage`; they are not synchronised to a server.
-- The chatbot is a separate Streamlit application and requires its own Python environment and API configuration.
-- Login, registration, payment, cart and service pages are present in the repository, but their presence does not imply production-ready authentication, payment processing, appointment booking or data security.
-- This project is a learning prototype and is not a substitute for diagnosis, emergency assistance or professional mental-health care.
+## Implementation notes and scope
 
-## Future Improvements
+- Mood entries are stored in the current browser through `localStorage`; they are not synchronised to a remote account or database.
+- The chatbot runs independently from the website and requires a separate Python environment and valid provider configuration.
+- Login, registration, cart, payment and service pages are interface demonstrations. Their presence does not establish production authentication, payment processing, appointment booking or secure server-side data handling.
+- The project is a learning prototype, not a medical service, diagnostic tool or substitute for qualified mental-health care.
 
-- Consolidate page assets into a clearer component and directory structure.
-- Add tested server-side authentication and secure data storage.
-- Integrate real appointment workflows and payment processing through trusted providers.
-- Improve accessibility, responsive behaviour and automated testing.
-- Add clear privacy controls and deployment documentation.
+## Roadmap
+
+- Refine responsive layouts, accessibility and cross-browser behaviour.
+- Improve project structure and reuse shared interface components.
+- Validate and document chatbot API configuration.
+- Add automated checks and clearer local setup instructions.
+- If the project is extended beyond a prototype, design secure server-side authentication, privacy controls and data storage before handling personal wellbeing information.
 
 ## Author
 
@@ -116,4 +130,4 @@ GitHub: [@ayush4259](https://github.com/ayush4259)
 
 ---
 
-If you explore the project, feedback and suggestions are welcome.
+Feedback and suggestions are welcome.
